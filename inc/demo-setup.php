@@ -178,6 +178,11 @@ function dc_demo_run() {
 		'arched-shower'        => 'Arched larder',
 		'rendered-extension'   => 'Rendered extension with stone quoins',
 		'stone-wall-extension' => 'Stone extension wall with roof lights',
+		'corsham-exterior'     => 'Period stone house in Corsham with a new glazed opening to the garden',
+		'corsham-kitchen'      => 'Open-plan kitchen with an island and dining area, Corsham',
+		'corsham-dining'       => 'Dining table in front of wide aluminium sliding doors, Corsham',
+		'corsham-window'       => 'Window seat with leaded windows in the renovated living space, Corsham',
+		'corsham-sitting'      => 'Sitting area with oak beams and herringbone floor, Corsham',
 		'extension-drawing'    => 'Drawing of a single-storey stone extension: front elevation and ground floor plan',
 		'orangery-dusk'        => 'Orangery-style extension with glazed doors on to a stone terrace',
 		'orangery-terrace'     => 'Orangery-style extension on a stone cottage',
@@ -218,14 +223,23 @@ function dc_demo_run() {
 	$log[] = 'Seven services created.';
 
 	// Projects.
+	$corsham_text = implode(
+		'',
+		array(
+			'<p>A striking transformation of a traditional period property in Corsham, reconfiguring four separate rooms to create an impressive open-plan kitchen and family living space.</p>',
+			'<p>The project involved extensive structural alterations and the installation of steel beams, complemented by contemporary aluminium glazing that floods the interior with natural light, enhancing the sense of space.</p>',
+			"<p>Careful attention was given to preserving the property's original architectural features, seamlessly combining period character with contemporary design. The result is a beautifully proportioned, light-filled family space that meets the demands of modern living whilst remaining sympathetic to the heritage and character of the original building.</p>",
+		)
+	);
 	$projects_data = array(
+		array( 'corsham', 'Structural renovation', 'Corsham', array( 'Structural', 'Kitchen', 'Renovation' ), 'corsham-exterior', 'Four separate rooms in a period home reconfigured into one open-plan kitchen and family space, with steel beams and wide aluminium glazing.', array( 'corsham-kitchen', 'corsham-dining', 'corsham-window', 'corsham-sitting' ), $corsham_text ),
 		array( 'calne', 'Full renovation & stone extension', 'Calne', array( 'Renovation', 'Extension', 'Kitchen', 'Landscaping' ), 'extension-arches', 'The whole house renovated from top to bottom, with a single-storey stone extension with arched steel windows, a new kitchen, and all the outside landscaped.', array( 'extension-glazed', 'kitchen-marble', 'hallway-stairs', 'utility-room', 'arched-shower', 'garden-terrace' ) ),
 		array( 'sutton-benger', 'Open-plan kitchen', 'Sutton Benger', array( 'Kitchen', 'Structural' ), 'kitchen-open-plan', 'Walls opened up to create a bright open-plan kitchen and dining space with bifold doors to the garden.', array() ),
 		array( 'biddestone', 'New stone home', 'Biddestone', array( 'New build' ), 'biddestone-house', 'A new stone house built from the groundworks up.', array() ),
 	);
 	$projects = array();
 	foreach ( $projects_data as $p ) {
-		$id = dc_demo_post( 'project-' . $p[0], array( 'post_type' => 'project', 'post_title' => $p[1], 'post_name' => $p[0], 'post_content' => '' ) );
+		$id = dc_demo_post( 'project-' . $p[0], array( 'post_type' => 'project', 'post_title' => $p[1], 'post_name' => $p[0], 'post_content' => $p[7] ?? '' ) );
 		wp_set_object_terms( $id, $p[3], 'project_type' );
 		set_post_thumbnail( $id, $m[ $p[4] ] );
 		update_field( 'field_dc_prj_location', $p[2], $id );
@@ -233,7 +247,7 @@ function dc_demo_run() {
 		update_field( 'field_dc_prj_gallery_note', array_map( fn( $k ) => array( 'image' => $m[ $k ] ), $p[6] ), $id );
 		$projects[] = $id;
 	}
-	$log[] = 'Three projects created.';
+	$log[] = sprintf( '%d projects created.', count( $projects ) );
 
 	// Pages.
 	$contact = dc_demo_post( 'page-contact', array( 'post_type' => 'page', 'post_title' => 'Contact', 'post_name' => 'contact' ) );
@@ -321,7 +335,7 @@ function dc_demo_run() {
 			'eyebrow'       => 'Recent work',
 			'heading'       => 'Featured projects',
 			'link'          => dc_demo_link( get_post_type_archive_link( 'project' ), 'View all projects' ),
-			'projects'      => $projects,
+			'projects'      => array( $projects[0], $projects[1], $projects[3] ), // Corsham, Calne, Biddestone.
 		),
 		array(
 			'acf_fc_layout' => 'testimonial',

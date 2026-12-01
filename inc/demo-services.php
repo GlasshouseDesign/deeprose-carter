@@ -577,7 +577,7 @@ function dc_demo_service_structural( $post_id, $m, $shared ) {
 		array(
 			'excerpt' => 'Load-bearing wall removal, steel beams, new openings and layout changes in Chippenham, Corsham and North Wiltshire. Engineer and building control arranged.',
 			'hero'    => array(
-				'image'        => 'kitchen-open-plan',
+				'image'        => 'corsham-kitchen',
 				'eyebrow'      => 'Structural work in Chippenham & North Wiltshire',
 				'heading'      => 'Structural alterations',
 				'text'         => 'Wall removals, steel beams, new openings and complete layout changes, carried out safely and signed off properly, with Josh or Callum overseeing every stage.',
@@ -595,6 +595,8 @@ function dc_demo_service_structural( $post_id, $m, $shared ) {
 					'<p>We form new door and window openings, widen existing ones for bifold or steel-framed doors, remove chimney breasts, move staircases and rearrange rooms. In older stone homes we take particular care with walls that may be thick, rubble-filled or built with lime, and with the lintels and supports above them.</p>',
 					'<h2>Party walls and approvals</h2>',
 					'<p>Work that affects a wall shared with a neighbour, such as removing a chimney breast or inserting a beam into a party wall, may come under the <strong>Party Wall Act</strong>. We will tell you when notices are needed and work with your surveyor. Every structural alteration needs <strong>building regulations approval</strong>, and we make sure you receive the completion certificate at the end.</p>',
+					'<h3>Recent work in Corsham</h3>',
+					'<p>In a period home in Corsham, we reconfigured four separate rooms into one open-plan kitchen and family space, with steel beams and wide aluminium glazing, while keeping the property\'s original features. <a href="' . esc_url( get_permalink( get_page_by_path( 'corsham', OBJECT, 'project' ) ) ) . '">See the Corsham project</a>.</p>',
 					'<h3>Insurance and repair work</h3>',
 					'<p>We also carry out structural repairs, including work following subsidence, fire or water damage, alongside your insurer or loss adjuster.</p>',
 				),
@@ -636,11 +638,14 @@ function dc_demo_service_structural( $post_id, $m, $shared ) {
 			),
 			'gallery' => array(
 				'heading'  => 'Our structural work',
-				'intro'    => 'Walls opened up and layouts changed across North Wiltshire. Click any photo to see it full size.',
+				'intro'    => 'Four rooms opened up into one family space in a period home in Corsham. Click any photo to see it full size.',
 				'captions' => array(
-					'kitchen-marble' => 'Kitchen-diner',
-					'hallway-stairs' => 'Hallway and oak staircase, Calne',
-					'kitchen-island' => 'Painted kitchen island',
+					'corsham-dining'    => 'Aluminium sliding doors to the garden, Corsham',
+					'corsham-exterior'  => 'New glazed opening in the stone gable, Corsham',
+					'corsham-sitting'   => 'Sitting area with oak beams, Corsham',
+					'corsham-window'    => 'Leaded windows and window seat, Corsham',
+					'kitchen-open-plan' => 'Open-plan kitchen, Sutton Benger',
+					'corsham-kitchen'   => 'Open-plan kitchen and dining, Corsham',
 				),
 			),
 			'faqs'    => array(

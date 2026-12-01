@@ -50,7 +50,7 @@ function dc_demo_areas( $m, $shared, $services ) {
 		),
 		'corsham' => array(
 			'town'     => 'Corsham',
-			'image'    => 'biddestone-house',
+			'image'    => 'corsham-exterior',
 			'distance' => 'About 4 miles',
 			'council'  => 'Wiltshire Council',
 			'villages' => 'Box, Neston, Gastard, Pickwick, Rudloe, Biddestone and Lacock',
@@ -61,6 +61,8 @@ function dc_demo_areas( $m, $shared, $services ) {
 				'<p>We are based in Chippenham, about four miles away, and work across Corsham and its villages, including Box, Neston, Gastard and Rudloe. Josh or Callum oversees every project personally, with one point of contact from the first visit to the final handover.</p>',
 				'<h2>Period and listed homes in Corsham</h2>',
 				'<p>Much of central Corsham is a conservation area, and many properties are listed. Work to a listed building usually needs listed building consent as well as building regulations approval, and older stone walls need traditional materials such as lime mortar and lime plaster. We can work with your architect or heritage consultant and help you through the approvals.</p>',
+				'<h2>A recent project in Corsham</h2>',
+				'<p>Our recent work in the town includes a <a href="' . esc_url( $project( 'corsham' ) ) . '">structural renovation of a period home</a>, where four separate rooms became one open-plan kitchen and family space, with steel beams, wide aluminium glazing and the original features kept.</p>',
 				'<h2>Newer homes too</h2>',
 				'<p>Corsham has also grown, with newer homes around the town. We build extensions, kitchens and garage conversions on these just as carefully, and check for any planning conditions that affect what can be built.</p>',
 			),
