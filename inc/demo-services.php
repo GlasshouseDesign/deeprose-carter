@@ -113,7 +113,15 @@ function dc_demo_service_extensions( $post_id, $m, $shared ) {
 			'images'        => array( $m['extension-arches'], $m['orangery-dusk'], $m['extension-bifold'], $m['kitchen-marble'], $m['orangery-front-door'], $m['extension-glazed'], $m['kitchen-open-plan'], $m['orangery-terrace'], $m['rendered-extension'] ),
 			'link'          => dc_demo_link( get_post_type_archive_link( 'project' ), 'View all projects' ),
 		),
-		$shared['testimonial'],
+		array(
+			'acf_fc_layout' => 'testimonial',
+			'eyebrow'       => 'Client story',
+			'pull_quote'    => 'Fabulous builders who did an amazing job.',
+			'body'          => '<p>Fabulous builders who did an amazing job, highly recommend them.</p>',
+			'name'          => 'Pauline',
+			'project'       => 'Stone extension, near Chippenham',
+			'link'          => $shared['testimonial']['link'] ?? '',
+		),
 		array(
 			'acf_fc_layout' => 'faqs',
 			'eyebrow'       => 'Extension FAQs',
